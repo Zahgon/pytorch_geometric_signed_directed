@@ -9,24 +9,6 @@ from .SGCNConv import SGCNConv
 
 
 class SGCN(nn.Module):
-    r"""The signed graph convolutional network model from the `"Signed Graph
-    Convolutional Network" <https://arxiv.org/abs/1808.06354>`_ paper.
-    Internally, the first part of this module uses the
-    :class:`torch_geometric.nn.conv.SignedConv` operator. 
-    We have made some modifications to the original model :class:`torch_geometric.nn.SignedGCN` for the uniformity of model inputs.
-
-    Args:
-        node_num (int): The number of nodes.
-        edge_index_s (LongTensor): The edgelist with sign. (e.g., torch.LongTensor([[0, 1, -1], [0, 2, 1]]) )
-        in_dim (int, optional): Size of each input sample features. Defaults to 64.
-        out_dim (int, optional): Size of each output embeddings. Defaults to 64.
-        layer_num (int, optional): Number of layers. Defaults to 2.
-        init_emb: (FloatTensor, optional): The initial embeddings. Defaults to :obj:`None`, which will use TSVD as initial embeddings. 
-        init_emb_grad (bool optional): Whether to set the initial embeddings to be trainable. (default: :obj:`False`)
-        lamb (float, optional): Balances the contributions of the overall
-            objective. (default: :obj:`5`)
-        norm_emb (bool, optional): Whether to normalize embeddings. (default: :obj:`False`)
-    """
 
     def __init__(
         self,
@@ -78,20 +60,10 @@ class SGCN(nn.Module):
         self.reset_parameters()
 
     def reset_parameters(self):
-        self.conv1.reset_parameters()
-        for conv in self.convs:
-            conv.reset_parameters()
+        pass
 
     def loss(self) -> torch.FloatTensor:
-        z = self.forward()
-        nll_loss = self.lsp_loss(z, self.pos_edge_index, self.neg_edge_index)
-        structure_loss = self.structure_loss(
-            z, self.pos_edge_index, self.neg_edge_index)
-        return nll_loss + self.lamb * structure_loss
+        pass
 
     def forward(self) -> Tensor:
-        z = torch.tanh(self.conv1(
-            self.x, self.pos_edge_index, self.neg_edge_index))
-        for conv in self.convs:
-            z = torch.tanh(conv(z, self.pos_edge_index, self.neg_edge_index))
-        return z
+        pass

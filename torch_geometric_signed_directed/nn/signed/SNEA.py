@@ -7,19 +7,6 @@ from torch_geometric_signed_directed.utils.signed import (create_spectral_featur
 from .SNEAConv import SNEAConv
 
 class SNEA(nn.Module):
-    r"""The signed graph attentional layers operator from the `"Learning Signed
-    Network Embedding via Graph Attention" <https://ojs.aaai.org/index.php/AAAI/article/view/5911>`_ paper
-    Args:
-        node_num (int): The number of nodes.
-        edge_index_s (LongTensor): The edgelist with sign. (e.g., torch.LongTensor([[0, 1, -1], [0, 2, 1]]) )
-        in_dim (int, optional): Size of each input sample features. Defaults to 64.
-        out_dim (int, optional): Size of each output embeddings. Defaults to 64.
-        layer_num (int, optional): Number of layers. Defaults to 2.
-        init_emb: (FloatTensor, optional): The initial embeddings. Defaults to :obj:`None`, which will use TSVD as initial embeddings.
-        init_emb_grad (bool, optional): Optimize initial embeddings or not.
-        lamb (float, optional): Balances the contributions of the overall
-            objective. (default: :obj:`4`)
-    """
 
     def __init__(
         self,
@@ -71,23 +58,11 @@ class SNEA(nn.Module):
         self.reset_parameters()
 
     def reset_parameters(self):
-        self.conv1.reset_parameters()
-        for conv in self.convs:
-            conv.reset_parameters()
-        self.weight.reset_parameters()
+        pass
 
 
     def loss(self) -> torch.FloatTensor:
-        z = self.forward()
-        nll_loss = self.lsp_loss(z, self.pos_edge_index, self.neg_edge_index)
-        structure_loss = self.structure_loss(
-            z, self.pos_edge_index, self.neg_edge_index)
-        return nll_loss + self.lamb * structure_loss
+        pass
 
     def forward(self) -> Tensor:
-        z = torch.tanh(self.conv1(
-            self.x, self.pos_edge_index, self.neg_edge_index))
-        for conv in self.convs:
-            z = torch.tanh(conv(z, self.pos_edge_index, self.neg_edge_index))
-        z = torch.tanh(self.weight(z))
-        return z
+        pass
